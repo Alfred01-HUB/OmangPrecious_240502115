@@ -1,54 +1,82 @@
+from typing import Optional, Iterable, List, Iterator
+
 class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
+    def __init__(self, data: int):
+        self.data: int = data
+        self.next: Optional["Node"] = None
+
+    def __repr__(self) -> str:
+        return f"Node({self.data})"
+
 
 class LinkedList:
-    def __init__(self):
-        self.head = None
+    def __init__(self, iterable: Optional[Iterable[int]] = None):
+        self.head: Optional[Node] = None
+        if iterable:
+            for value in iterable:
+                self.insert_at_end(value)
 
     # i. Insert at beginning
-    def insert_at_beginning(self, data):
-        new_node = Node(data)
-        new_node.next = self.head
-        self.head = new_node
+    def insert_at_beginning(self, data: int) -> None:
+        node = Node(data)
+        node.next = self.head
+        self.head = node
 
     # ii. Insert at end
-    def insert_at_end(self, data):
-        new_node = Node(data)
+    def insert_at_end(self, data: int) -> None:
+        node = Node(data)
         if self.head is None:
-            self.head = new_node
+            self.head = node
             return
         current = self.head
         while current.next:
             current = current.next
-        current.next = new_node
+        current.next = node
 
-    # iii. Delete a node by key
-    def delete_node(self, key):
+    # iii. Delete a node by key. Returns True if deleted, False if not found
+    def delete_node(self, key: int) -> bool:
         current = self.head
-
-        # If head node holds the key
-        if current and current.data == key:
-            self.head = current.next
-            current = None
-            return
-
         prev = None
-        while current and current.data != key:
+
+        while current:
+            if current.data == key:
+                if prev is None:
+                    # Deleting head
+                    self.head = current.next
+                else:
+                    prev.next = current.next
+                return True
             prev = current
             current = current.next
 
-        if current is None:
-            return  # Key not found
+        return False  # Key not found
 
-        prev.next = current.next
-        current = None
+    # iv. Display the linked list (string representation)
+    def __str__(self) -> str:
+        return " → ".join(str(x) for x in self.to_list()) + " → None"
 
-    # iv. Display the linked list
-    def display_list(self):
+    def __repr__(self) -> str:
+        return f"LinkedList({self.to_list()})"
+
+    # Additional helpers
+    def to_list(self) -> List[int]:
+        out: List[int] = []
         current = self.head
         while current:
-            print(current.data, end=" → ")
+            out.append(current.data)
             current = current.next
-        print("None")
+        return out
+
+    def size(self) -> int:
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.next
+        return count
+
+    def __iter__(self) -> Iterator[int]:
+        current = self.head
+        while current:
+            yield current.data
+            current = current.next

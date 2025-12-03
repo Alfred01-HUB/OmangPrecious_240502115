@@ -4,16 +4,16 @@ class DynamicArray:
         self.size = 0
         self.array = [None] * capacity
 
+    def _resize(self):
+        self.capacity *= 2
+        new_array = [None] * self.capacity
+        for i in range(self.size):
+            new_array[i] = self.array[i]
+        self.array = new_array
+
     def insert(self, value):
         if self.size == self.capacity:
-            # Double the capacity
-            self.capacity *= 2
-            new_array = [None] * self.capacity
-            # Copy old values
-            for i in range(self.size):
-                new_array[i] = self.array[i]
-            self.array = new_array
-        # Insert new value
+            self._resize()
         self.array[self.size] = value
         self.size += 1
 

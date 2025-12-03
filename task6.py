@@ -1,27 +1,41 @@
 class QueueNode:
-    def __init__(self, v):
-        self.v = v
+    def __init__(self, value):
+        self.value = value
         self.next = None
 
 
 class LinkedQueue:
-    def __init__(self):
-        self.front = None
-        self.rear = None
-
-    def enqueue(self, x):
-        node = QueueNode(x)
-        if not self.rear:
-            self.front = self.rear = node
-            return
-        self.rear.next = node
-        self.rear = node
-
-    def dequeue(self):
-        if not self.front:
-            raise IndexError("dequeue from empty")
-        val = self.front.v
-        self.front = self.front.next
-        if not self.front:
+        def __init__(self):
+            self.front = None
             self.rear = None
-        return val
+
+        def enqueue(self, value):
+            node = QueueNode(value)
+
+            if self.rear is None:
+                self.front = node
+                self.rear = node
+                return
+
+            self.rear.next = node
+            self.rear = node
+
+        def dequeue(self):
+            if self.front is None:
+                raise IndexError("Queue is empty")
+
+            value = self.front.value
+            self.front = self.front.next
+
+            if self.front is None:
+                self.rear = None
+
+            return value
+
+        def is_empty(self):
+            return self.front is None
+
+        def peek(self):
+            if self.front is None:
+                raise IndexError("Queue is empty")
+            return self.front.value
